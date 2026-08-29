@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <!--
+          id: 对应 getBean("user") 的名字
+          class: 类的全路径
+          init-method: 对应 init() 方法
+          destroy-method: 对应 destroy() 方法
+        -->
+    <bean id="user" class="com.changzhi.beancreate.User"
+          init-method="init"
+          destroy-method="destroy">
+        <property name="name" value="张三"/>
+    </bean>
+
+    <!--bean后处理器：作用于当前配置文件当中所配置的所有bean实例。 -->
+    <bean class="com.changzhi.beancreate.LogBeanPostProcessor"/>
+
+</beans>
