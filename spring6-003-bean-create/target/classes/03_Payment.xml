@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+    <!-- 1. 先实例化工厂类（它本身也是一个普通的 Bean） -->
+    <bean id="paymentFactory" class="com.changzhi.a03_instancefactory_no_argument_constructor.PaymentFactory" />
+    <!-- 2. 通过工厂实例来创建目标 Bean -->
+    <!--
+        注意：这里没有 class 属性了！
+        factory-bean: 告诉Spring去哪个工厂Bean里找方法
+        factory-method: 告诉Spring调用哪个方法
+    -->
+    <bean id="paymentService" factory-bean="paymentFactory" factory-method="createPayment" />
+
+
+
+</beans>

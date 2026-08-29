@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+      【关键点3】：先实例化工厂，并通过 constructor-arg 给工厂传参
+      这里传的是 "ALI"，你可以改成 "WECHAT" 试试效果
+  -->
+    <bean id="paymentFactory" class="com.changzhi.a04_instancefactory_argument_constructor.PaymentFactory">
+        <constructor-arg value="ALI" />
+    </bean>
+
+    <!--
+        【关键点4】：通过工厂实例来创建目标Bean
+        注意：这里依然没有 class 属性！
+    -->
+    <bean id="paymentService" factory-bean="paymentFactory" factory-method="createPayment" />
+
+</beans>

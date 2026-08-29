@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+    <!-- 声明员工 Bean，通过下标注入依赖 -->
+    <bean id="employee" class="com.changzhi.spring02_constructor.Employee">
+        <!-- 下标 0 对应构造函数的第1个参数：deptName (String) -->
+        <constructor-arg index="0" value="研发部" />
+        <!-- 下标 1 对应构造函数的第2个参数：empNo (int) -->
+        <constructor-arg index="1" value="10086" />
+        <!-- 下标 2 对应构造函数的第3个参数：manager (Manager对象)，使用 ref 引用 -->
+        <constructor-arg index="2" ref="managerBean" />
+
+<!--        &lt;!&ndash; 对应构造函数的参数名：deptName &ndash;&gt;-->
+<!--&lt;!&ndash;        <constructor-arg name="deptName" value="研发部" />&ndash;&gt;-->
+<!--        &lt;!&ndash; 对应构造函数的参数名：empNo &ndash;&gt;-->
+<!--&lt;!&ndash;        <constructor-arg name="empNo" value="10086" />&ndash;&gt;-->
+<!--        &lt;!&ndash; 对应构造函数的参数名：manager，使用 ref 引用 &ndash;&gt;-->
+<!--&lt;!&ndash;        <constructor-arg name="manager" ref="managerBean" />&ndash;&gt;-->
+    </bean>
+
+
+    <bean id="managerBean" class="com.changzhi.spring02_constructor.Manager" />
+    <!-- 必须有无参构造器才行-->
+<!--    <bean id="employeeBean" class="com.changzhi.spring02_constructor.Employee"/>-->
+
+
+</beans>

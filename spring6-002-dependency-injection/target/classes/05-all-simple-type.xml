@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="a" class="com.changzhi.spring05_simpletypes.A">
+        <!-- 基本类型 -->
+        <property name="b" value="1"/>
+        <property name="s" value="1"/>
+        <property name="i" value="1"/>
+        <property name="l" value="1"/>
+        <property name="f" value="1"/>
+        <property name="d" value="1"/>
+        <property name="flag" value="false"/>
+        <property name="c" value="a"/>
+
+        <!-- 包装类型 -->
+        <property name="b1" value="2"/>
+        <property name="s1" value="2"/>
+        <property name="i1" value="2"/>
+        <property name="l1" value="2"/>
+        <property name="f1" value="2"/>
+        <property name="d1" value="2"/>
+        <property name="flag1" value="true"/>
+        <property name="c1" value="a"/>
+
+        <!-- 字符串 -->
+        <property name="str" value="zhangsan"/>
+
+        <!-- Date类型 (注意格式必须严格匹配，否则会报错) -->
+        <property name="date" value="Fri Sep 30 15:26:38 CST 2022"/>
+
+        <!-- URI 和 URL -->
+        <property name="uri" value="/save.do"/>
+        <property name="url" value="http://www.baidu.com"/>
+
+        <!-- LocalDate (Spring 6+ 支持较好，旧版本可能需要转换器) -->
+        <property name="localDate" value="EPOCH"/>
+
+        <!-- Locale -->
+        <property name="locale" value="CHINESE"/>
+
+        <!-- Class 类型 -->
+        <property name="clazz" value="java.lang.String"/>
+    </bean>
+</beans>

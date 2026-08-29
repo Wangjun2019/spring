@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <beans>
+        <!-- 定义打印机 -->
+        <!-- 我把Printer的类名小写了，报错 -->
+        <bean id="printerBean" class="com.changzhi.spring03_innerset.Printer">
+            <!-- 1. 普通属性注入 -->
+            <property name="brand" value="HP LaserJet"/>
+
+            <!-- 2. 注入内部 Bean -->
+            <property name="chip">
+                <!-- 注意：这里没有id属性！ -->
+                <!-- 这个Chip对象是在Printer创建过程中顺便创建的 -->
+                <bean class="com.changzhi.spring03_innerset.Chip">
+                    <property name="serialNumber" value="X99-SECRET-001"/>
+                </bean>
+            </property>
+
+        </bean>
+    </beans>
+
+</beans>

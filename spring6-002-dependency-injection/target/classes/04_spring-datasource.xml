@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+      id: Bean 的唯一标识符
+      class: 类的全路径 (包名.类名)
+    -->
+    <bean id="myDataSource" class="com.changzhi.spring04_datasource.MyDataSource">
+
+        <!--
+           name: 对应 Java 类中的属性名 (或者 setXxx 中的 Xxx 小写)
+           value: 要注入的具体字符串值
+        -->
+        <property name="driver" value="com.mysql.cj.jdbc.Driver"/>
+        <property name="url" value="jdbc:mysql://node-12:3306/mydb?useSSL=false"/>
+        <property name="username" value="root"/>
+        <property name="password" value="123123"/>
+
+    </bean>
+</beans>

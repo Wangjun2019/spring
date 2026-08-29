@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+    <bean id="studentBean" class="com.changzhi.a06_customize.Student">
+        <property name="birth" value="Mon Oct 10 14:30:26 CST 2002"/>
+    </bean>
+
+    <!-- 这种做法报错，通过下面的做法可以解决 -->
+<!--    <bean id="studentBean2" class="com.changzhi.a06_customize.Student">-->
+<!--        <property name="birth" value="2002-10-10"/>-->
+<!--    </bean>-->
+
+
+
+
+    <!-- 在 Student中引用这个工厂 -->
+    <bean id="studentBean3" class="com.changzhi.a06_customize.Student">
+        <!-- 注意：这里引用的是 myDate -->
+        <property name="birth" ref="myDate"/>
+    </bean>
+    <!-- 先定义一个日期工厂，传入我们要的字符串 -->
+    <bean id="myDate" class="com.changzhi.a06_customize.DateFactoryBean">
+        <constructor-arg value="1999-10-11"/>
+    </bean>
+
+    <!--
+        1. Spring 读取配置，发现 studentBean 需要 ref=dateBean
+        2. 去找 id=dateBean，启动创建 DateFactoryBean
+        3. 通过构造器注入字符串 `1999‑10‑11`
+        4. Spring 识别它是 FactoryBean，调用 `getObject()` → 解析出 Date 对象
+        5. Date 对象就绪
+        6. 开始创建 Student 对象
+        7. 调用 `setBirth(Date)`，完成注入
+    -->
+
+</beans>
