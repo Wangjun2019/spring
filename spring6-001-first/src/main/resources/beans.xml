@@ -11,4 +11,5 @@
     <bean id="Stu2" class="com.changzhi.spring01_setter.bean.Stu2"/>
     <bean id="Stu1" class="com.changzhi.spring01_setter.bean.Stu1"/>
     <bean id="userBean" class="com.changzhi.spring01_setter.bean.User"/>
+    <bean id="dateBean" class="java.util.Date"/>
 </beans>

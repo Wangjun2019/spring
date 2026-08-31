@@ -8,6 +8,7 @@
         <option value="$PROJECT_DIR$/spring6-002-dependency-injection/pom.xml" />
         <option value="$PROJECT_DIR$/spring6-003-bean-create/pom.xml" />
         <option value="$PROJECT_DIR$/spring6-004-bean-life/pom.xml" />
+        <option value="$PROJECT_DIR$/spring6-006-myspring/pom.xml" />
       </list>
     </option>
   </component>

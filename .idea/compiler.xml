@@ -5,6 +5,7 @@
       <directory url="file://$PROJECT_DIR$/spring6-002-dependency-injection/src/main/resources/archetype-resources" includeSubdirectories="true" />
       <directory url="file://$PROJECT_DIR$/spring6-003-bean-create/src/main/resources/archetype-resources" includeSubdirectories="true" />
       <directory url="file://$PROJECT_DIR$/spring6-004-bean-life/src/main/resources/archetype-resources" includeSubdirectories="true" />
+      <directory url="file://$PROJECT_DIR$/spring6-006-myspring/src/main/resources/archetype-resources" includeSubdirectories="true" />
     </excludeFromCompile>
     <annotationProcessing>
       <profile name="Maven default annotation processors profile" enabled="true">
@@ -15,6 +16,7 @@
         <module name="spring6-003-bean-create" />
         <module name="spring6-004-bean-life" />
         <module name="spring6-002-dependency-injection" />
+        <module name="spring6-006-myspring" />
       </profile>
     </annotationProcessing>
   </component>
