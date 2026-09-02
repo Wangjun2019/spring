@@ -9,6 +9,7 @@
         <option value="$PROJECT_DIR$/spring6-003-bean-create/pom.xml" />
         <option value="$PROJECT_DIR$/spring6-004-bean-life/pom.xml" />
         <option value="$PROJECT_DIR$/spring6-006-myspring/pom.xml" />
+        <option value="$PROJECT_DIR$/spring6-005-annotation/pom.xml" />
       </list>
     </option>
   </component>

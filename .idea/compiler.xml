@@ -14,6 +14,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="spring6-001-first" />
         <module name="spring6-003-bean-create" />
+        <module name="spring6-005-annotation" />
         <module name="spring6-004-bean-life" />
         <module name="spring6-002-dependency-injection" />
         <module name="spring6-006-myspring" />

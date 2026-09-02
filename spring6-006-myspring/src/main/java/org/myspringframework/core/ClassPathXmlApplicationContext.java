@@ -69,6 +69,7 @@ public class ClassPathXmlApplicationContext implements ApplicationContext{
                         String propertyValue = propertyElt.attributeValue("value");
                         // 获取ref
                         String propertyRef = propertyElt.attributeValue("ref");
+                        // TODO 可以把这段类型转换的代码，单独写在一个方法中，以后再研究
                         Object propertyVal = null;
                         if (propertyValue != null) {
                             // 该属性是简单属性
